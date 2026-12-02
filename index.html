@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>RESERVED_CJ | CJ Barber</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#f5f1e9;font-family:Arial,sans-serif}
+header{padding:27px 22px;text-align:center;border-bottom:1px solid #39352c}
+.logo{font-size:30px;font-weight:900;letter-spacing:4px;color:#d4b477}
+header p,.muted{color:#aaa;font-size:13px;letter-spacing:2px}
+.hero{padding:65px 22px 55px;text-align:center;background:linear-gradient(145deg,#29251e,#101010 70%)}
+.hero small{color:#d4b477;letter-spacing:3px}
+h1{font-size:37px;line-height:1.15;margin:18px 0}
+.hero p{color:#bbb;line-height:1.6}
+button{cursor:pointer;border:0}
+.gold{background:#d4b477;color:#17130d;padding:16px 25px;border-radius:4px;font-weight:bold}
+section{padding:35px 20px;max-width:650px;margin:auto}
+h2{font-size:23px}
+h2 span{color:#d4b477}
+.services{display:grid;gap:12px}
+.service{display:flex;justify-content:space-between;align-items:center;padding:19px;border:1px solid #39352c;background:#191919;border-radius:6px}
+.price{color:#d4b477;font-size:21px;font-weight:bold}
+.promos{display:grid;gap:12px}
+.promo{padding:20px;border:1px solid #806b43;background:#1a1814;border-radius:6px}
+.promo strong{color:#d4b477}
+form{display:grid;gap:15px}
+label{font-size:13px;color:#d4b477}
+input,select{width:100%;padding:15px;background:#1d1d1d;border:1px solid #49443a;color:white;border-radius:5px;font-size:16px}
+form button{width:100%;margin-top:8px}
+.note{font-size:12px;color:#999;line-height:1.5}
+#result{display:none;margin-top:20px;padding:20px;border:1px solid #d4b477;background:#211e18;line-height:1.7}
+footer{text-align:center;padding:30px;color:#999;border-top:1px solid #39352c;font-size:13px}
+a{color:#d4b477}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CJ BARBER</div>
+ <p>PREMIUM BOOKING EXPERIENCE</p>
+</header>
+
+<div class="hero">
+ <small>YOUR STYLE. YOUR MOMENT.</small>
+ <h1>Tu próximo corte<br>empieza aquí.</h1>
+ <p>Reserva tu cita de forma rápida y sencilla.</p>
+ <button class="gold" onclick="document.querySelector('#reservar').scrollIntoView({behavior:'smooth'})">RESERVAR CITA</button>
+</div>
+
+<section>
+ <h2>Nuestros <span>servicios</span></h2>
+ <div class="services">
+  <div class="service"><div>Corte</div><div class="price">5 €</div></div>
+  <div class="service"><div>Afeitado clásico</div><div class="price">6 €</div></div>
+  <div class="service"><div>Diseño de barba</div><div class="price">7 €</div></div>
+ </div>
+</section>
+
+<section>
+ <h2>Promociones <span>exclusivas</span></h2>
+ <div class="promos">
+  <div class="promo">
+   <strong>FREQUENT CLIENT</strong>
+   <p>Realiza 3 cortes en un mes y consigue el tercero al 50 %.</p>
+  </div>
+  <div class="promo">
+   <strong>BRING YOUR CREW</strong>
+   <p>Trae a 5 amigos nuevos que realicen un corte y consigue un corte gratis.</p>
+  </div>
+ </div>
+</section>
+
+<section id="reservar">
+ <h2>Reserva tu <span>cita</span></h2>
+ <p class="muted">ELIGE TU MOMENTO</p>
+ <form id="booking">
+  <div>
+   <label>Servicio</label>
+   <select id="service" required>
+    <option value="Corte">Corte · 5 €</option>
+    <option value="Afeitado clásico">Afeitado clásico · 6 €</option>
+    <option value="Diseño de barba">Diseño de barba · 7 €</option>
+   </select>
+  </div>
+  <div>
+   <label>Fecha</label>
+   <input type="date" id="date" required>
+  </div>
+  <div>
+   <label>Hora disponible</label>
+   <select id="time" required>
+    <option value="">Primero elige una fecha</option>
+   </select>
+  </div>
+  <div>
+   <label>Nombre y apellidos</label>
+   <input id="name" type="text" placeholder="Tu nombre" required>
+  </div>
+  <div>
+   <label>Teléfono</label>
+   <input id="phone" type="tel" placeholder="Tu teléfono" required>
+  </div>
+  <button class="gold" type="submit">SOLICITAR RESERVA</button>
+  <p class="note">Horario: lunes a sábado, 09:30–20:00. Las citas duran 45 minutos. Domingo cerrado.</p>
+ </form>
+ <div id="result"></div>
+</section>
+
+<section>
+ <h2>¿Dónde <span>estamos?</span></h2>
+ <p>Calle Faraday 114, Terrassa</p>
+ <a href="https://www.google.com/maps/search/?api=1&query=Calle+Faraday+114+Terrassa+Barcelona" target="_blank">VER UBICACIÓN EN MAPS →</a>
+</section>
+
+<footer>
+ <div class="logo">CJ BARBER</div>
+ <p>RESERVED_CJ · BOOK YOUR EXPERIENCE</p>
+</footer>
+
+<script>
+const dateInput=document.getElementById('date');
+const timeInput=document.getElementById('time');
+const form=document.getElementById('booking');
+const result=document.getElementById('result');
+
+function localDate(d){
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+dateInput.min=localDate(new Date());
+
+dateInput.addEventListener('change',()=>{
+ timeInput.innerHTML='';
+ const d=new Date(dateInput.value+'T12:00:00');
+ if(!dateInput.value || d.getDay()===0){
+  timeInput.innerHTML='<option value="">Elige un día de lunes a sábado</option>';
+  return;
+ }
+ for(let m=570;m<=1155;m+=45){
+  const h=String(Math.floor(m/60)).padStart(2,'0');
+  const min=String(m%60).padStart(2,'0');
+  const t=h+':'+min;
+  const opt=document.createElement('option');
+  opt.value=t;opt.textContent=t;
+  timeInput.appendChild(opt);
+ }
+});
+
+form.addEventListener('submit',e=>{
+ e.preventDefault();
+ const selected=new Date(dateInput.value+'T12:00:00');
+ if(selected.getDay()===0){
+  alert('No ofrecemos citas los domingos.');
+  return;
+ }
+ const prices={'Corte':5,'Afeitado clásico':6,'Diseño de barba':7};
+ const service=document.getElementById('service').value;
+ result.style.display='block';
+ result.innerHTML='<strong>Solicitud de prueba preparada</strong><br>'+
+ 'Cliente: '+document.getElementById('name').value+'<br>'+
+ 'Servicio: '+service+'<br>'+
+ 'Precio: '+prices[service]+' €<br>'+
+ 'Fecha: '+dateInput.value+'<br>'+
+ 'Hora: '+timeInput.value+
+ '<p class="note">Esta es una demostración. La cita todavía no se ha enviado ni guardado. Próximamente conectaremos las reservas reales.</p>';
+ result.scrollIntoView({behavior:'smooth'});
+});
+</script>
+</body>
+</html>
