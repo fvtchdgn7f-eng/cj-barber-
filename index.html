@@ -150,22 +150,41 @@ dateInput.addEventListener('change',()=>{
 
 form.addEventListener('submit',e=>{
  e.preventDefault();
+
  const selected=new Date(dateInput.value+'T12:00:00');
+
  if(selected.getDay()===0){
   alert('No ofrecemos citas los domingos.');
   return;
  }
- const prices={'Corte':5,'Afeitado clásico':6,'Diseño de barba':7};
+
+ const prices={
+  'Corte':5,
+  'Afeitado clásico':6,
+  'Diseño de barba':7
+ };
+
  const service=document.getElementById('service').value;
- result.style.display='block';
- result.innerHTML='<strong>Solicitud de prueba preparada</strong><br>'+
- 'Cliente: '+document.getElementById('name').value+'<br>'+
- 'Servicio: '+service+'<br>'+
- 'Precio: '+prices[service]+' €<br>'+
- 'Fecha: '+dateInput.value+'<br>'+
- 'Hora: '+timeInput.value+
- '<p class="note">Esta es una demostración. La cita todavía no se ha enviado ni guardado. Próximamente conectaremos las reservas reales.</p>';
- result.scrollIntoView({behavior:'smooth'});
+ const name=document.getElementById('name').value;
+ const phone=document.getElementById('phone').value;
+ const date=dateInput.value;
+ const time=timeInput.value;
+
+ const message=
+ `💈 NUEVA RESERVA - CJ BARBER
+
+ Cliente: ${name}
+ Teléfono: ${phone}
+ Servicio: ${service}
+ Precio: ${prices[service]} €
+ Fecha: ${date}
+ Hora: ${time}
+
+ Solicitud pendiente de confirmación.`;
+
+ const whatsapp='https://wa.me/34662543115?text='+encodeURIComponent(message);
+
+ window.location.href=whatsapp;
 });
 </script>
 </body>
